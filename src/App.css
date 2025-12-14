@@ -1,0 +1,156 @@
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: inherit;
+}
+
+.App {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee, #fccb90, #d57eeb);
+  font-family: Arial, sans-serif;
+  padding-top: 20px;
+  box-sizing: border-box;
+}
+
+/* Import a more stylish font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap');
+
+/* Title with animated gradient and new font */
+.App h1 {
+  font-family: 'Raleway', 'Helvetica', sans-serif;
+  font-size: 3.2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ff6a00, #ee0979, #ff6a00, #feda75);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  margin-bottom: 40px; /* slightly more space between heading and graph */
+  letter-spacing: 1px;
+  animation: gradientAnimation 5s ease infinite;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.25);
+}
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Main container: graph + controls */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  width: 90%;
+  max-width: 1200px;
+  box-sizing: border-box;
+}
+
+/* Buttons wrapper below graph */
+.buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  align-items: center;
+}
+
+/* Left and Right controls inside buttons */
+.controls-left, .controls-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Individual buttons with gradient */
+.control-btn {
+  padding: 10px 20px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #ff6a00, #ee0979, #feda75);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+  background-size: 200% 200%;
+}
+
+.control-btn:hover {
+  transform: scale(1.05);
+  background-position: right center;
+}
+
+/* Array container and bars */
+.array-container-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 300px;
+}
+
+.bars-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  height: 300px;
+}
+
+.bar {
+  width: 20px;
+  background-color: blue;
+  transition: height 0.25s ease, background-color 0.25s ease;
+}
+
+/* Inputs (speed/search) styling */
+.controls-right input[type="range"],
+.controls-right input[type="number"] {
+  padding: 5px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  text-align: left;
+}
+
+.code-block {
+  background: #f5f5f5;
+  padding: 15px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  margin-bottom: 10px;
+}
